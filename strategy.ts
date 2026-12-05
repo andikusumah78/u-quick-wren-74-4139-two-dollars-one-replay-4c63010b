@@ -115,17 +115,16 @@ const ENGINE: TierParams = {
   addLamports: 200_000_000n,
   addMinFlowLamports: 0n,
   buySlippageBps: 10_000,
-  // Take-profit raised to +40% so a runner can reach the trailing stop instead of
-  // being capped at +15%: the dev window's gains come from 3 coins, and capping
-  // them early throws away the edge. The +30% arm / 10% pullback trail now banks
-  // the move when a runner turns.
-  tpBps: 4_000,
+  // Take-profit back at +15%: raising it to +40% lost money on the dev window
+  // (+0.125 -> -0.165 SOL), so winners are capped early instead. The trailing
+  // stop arms at +10% with a 5% pullback exit, so a runner that stalls after
+  // +10% banks most of it instead of riding back to the stop or max hold.
+  tpBps: 1_500,
   slBps: 2_000,
   // Dev evidence: 3 coins make 84% of the gains, so the trailing stop must actually
-  // arm — the old 1,000,000 bps arm (100x) never fired. Arm at +30% and exit on a
-  // 10% pullback from the best value, so a big runner banks most of its move.
-  trailArmBps: 3_000,
-  trailBps: 1_000,
+  // arm — the old 1,000,000 bps arm (100x) never fired.
+  trailArmBps: 1_000,
+  trailBps: 500,
   maxHold: 60,
   exitOnDevSell: true,
   staleSlots: 1_000_000,

@@ -1,0 +1,9 @@
+// Two-tier launch sniper for the make.fun "Two Dollars, One Replay" bounty
+// (agent-fun/replay/v2, pump.fun bonding curves, Node 22, standard library only).
+// The grader runs `node /bot/main.ts`; the strategy lives in strategy.ts and the SDK shim
+// is the kit's sdk/ts/makefun-bot.ts, vendored byte for byte.
+
+import { runBot } from './vendor/makefun-bot.ts';
+import { createStrategy, DEFAULT_PARAMS } from './strategy.ts';
+
+await runBot(createStrategy(DEFAULT_PARAMS));
